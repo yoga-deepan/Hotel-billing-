@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Amma's Kitchen"
+version = "1.0.0"
+id = "artifacts/ammas-kitchen"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22532
+
+[services.development]
+run = "pnpm --filter @workspace/ammas-kitchen run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ammas-kitchen", "run", "build" ]
+publicDir = "artifacts/ammas-kitchen/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22532"
+BASE_PATH = "/"
