@@ -1,0 +1,13 @@
+[build]
+  base = "artifacts/ammas-kitchen"
+  command = "cd ../.. && pnpm install && pnpm --filter @workspace/ammas-kitchen run build"
+  publish = "dist/public"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[build.environment]
+  NODE_VERSION = "24"
+  NPM_FLAGS = "--version"
